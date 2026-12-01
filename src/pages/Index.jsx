@@ -226,11 +226,8 @@ const Index = () => {
           /><iframe 
           title = "3D SLAM SURVEY"
           src="https://storymaps.arcgis.com/stories/60f81e19e0474909b5dfad206085b113" width="100%" height="500px" frameborder="0" allowfullscreen allow="geolocation"></iframe>
-            
-            <Link to="https://arcg.is/4zCCe3" className="hover:text-primary decoration-primary/60">
-              Precision <ArrowRight className="w-5 h-5" /> 
-            </Link>
-          </div>
+            <iframe src="https://storymaps.arcgis.com/stories/fa4eb28f98844dfe967e60945eb1d91c" width="100%" height="500px" frameborder="0" allowfullscreen allow="geolocation"></iframe>
+         </div>
       
           <div className="text-center mt-12">
             <Link to="/industries">
