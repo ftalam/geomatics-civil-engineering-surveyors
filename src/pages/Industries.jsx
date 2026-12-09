@@ -5,8 +5,8 @@ import { Building2, HardHat, Globe, Mountain, Sun, ArrowRight } from "lucide-rea
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
-import architectureImg from "@/assets/architecture.jpg";
-import civilWorksImg from "@/assets/civil-works.jpg";
+import architectureImg from "@/assets/utility-mapping.jpeg";
+import civilWorksImg from "@/assets/set-out-kamakis.jpeg";
 import geospatialImg from "@/assets/geospatial.jpg";
 import miningImg from "@/assets/mining.jpg";
 import renewableImg from "@/assets/renewable-energy.jpg";

@@ -133,7 +133,7 @@ const Index = () => {
               transition={{ duration: 0.6 }}
             >
               <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
-                Welcome to Geomatics Civil Engineering Limited
+                Welcome to Geomatics Civil Engineering Surveyors
               </span>
               <h1 className="font-display font-bold text-3xl md:text-4xl lg:text-5xl text-foreground mb-4 leading-tight">
                 <span className="text-emerald-500">Precision-Based</span>{" "}
@@ -218,15 +218,13 @@ const Index = () => {
       {/* Projects Section */}
       <section className="py-5 bg-card/30">
         <div className="container mx-auto px-2">
-        
-          <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-3">
             <SectionHeader
             badge="Projects"
             description="Take a look at some projects we've been involved in across various industries."
-          /><iframe 
-          title = "3D SLAM SURVEY"
-          src="https://storymaps.arcgis.com/stories/60f81e19e0474909b5dfad206085b113" width="100%" height="500px" frameborder="0" allowfullscreen allow="geolocation"></iframe>
-            <iframe src="https://storymaps.arcgis.com/stories/fa4eb28f98844dfe967e60945eb1d91c" width="100%" height="500px" frameborder="0" allowfullscreen allow="geolocation"></iframe>
+          />
+        <div className="grid grid-cols-3 md:grid-cols-3 lg:grid-cols-3 gap-3">
+          <iframe title = "3D SLAM SURVEY" src="https://storymaps.arcgis.com/stories/60f81e19e0474909b5dfad206085b113" width="100%" height="400px" frameborder="0" allowfullscreen allow="geolocation"></iframe>
+            <iframe src="https://storymaps.arcgis.com/stories/fa4eb28f98844dfe967e60945eb1d91c" width="100%" height="400px" frameborder="0" allowfullscreen allow="geolocation"></iframe>
          </div>
       
           <div className="text-center mt-12">

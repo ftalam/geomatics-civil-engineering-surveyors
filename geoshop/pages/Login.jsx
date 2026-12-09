@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
-import AuthLayout from "@/components/AuthLayout";
+import AuthLayout from "@geoshop/components/AuthLayout";
 import { supabase } from "../lib/supabaseClient";
-import { withSupabaseRetry } from "@/lib/supabaseRetry";
+import { withSupabaseRetry } from "@geoshop/lib/supabaseRetry";
 
 const GoogleIcon = () => (
   <svg viewBox="0 0 24 24" width="20" height="20" className="mr-2" aria-hidden="true">

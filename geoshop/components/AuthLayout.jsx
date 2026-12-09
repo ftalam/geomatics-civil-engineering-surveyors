@@ -1,4 +1,4 @@
-import cardBackground from "@/assets/geoshop-layout.png";
+import cardBackground from "@geoshop/assets/geoshop-layout.png";
 
 export default function AuthLayout({ title, subtitle, children, footer }) {
   const isLogin = title.toLowerCase().includes("login");

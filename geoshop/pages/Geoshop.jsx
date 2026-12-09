@@ -12,13 +12,14 @@ import {
 } from "@/components/ui/select";
 import { toast } from "sonner";
 import GeoshopLogo from "@/assets/3.svg";
-import CartDrawer from "@/components/CartDrawer";
-import ProfileSheet from "@/components/ProfileSheet";
-import { useAuth } from "@/context/AuthContext";
-import { useOrderHistory } from "@/hooks/useOrderHistory";
-import { supabase } from "@/lib/supabaseClient";
-import GeoLtd from "@/assets/1.svg";
-import { addItemToCart, getCart, getCartCount, removeItemFromCart, saveCart, setItemQuantity,} from "@/utils/cart";
+import CartDrawer from "@geoshop/components/CartDrawer";
+import HireRequestDialog from "@geoshop/components/HireRequestDialog";
+import ProfileSheet from "@geoshop/components/ProfileSheet";
+import { useAuth } from "@geoshop/context/AuthContext";
+import { useOrderHistory } from "@geoshop/hooks/useOrderHistory";
+import { supabase } from "@geoshop/lib/supabaseClient";
+import GeoLtd from "@geoshop/assets/1.svg";
+import { addItemToCart, getCart, getCartCount, removeItemFromCart, saveCart, setItemQuantity,} from "@geoshop/utils/cart";
 
 const PRODUCT_IMAGES_BUCKET =
   import.meta.env.VITE_SUPABASE_PRODUCT_IMAGES_BUCKET || "product-images";
@@ -637,6 +638,7 @@ const Geoshop = () => {
   const [cart, setCart] = useState([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [hireRequestOpen, setHireRequestOpen] = useState(false);
   const [loadingProducts, setLoadingProducts] = useState(true);
   const [sendingOrder, setSendingOrder] = useState(false);
   const [orderNotice, setOrderNotice] = useState("");
@@ -1153,6 +1155,15 @@ const Geoshop = () => {
               <ShoppingCart className="w-4 h-4" />
               Cart ({cartCount})
             </Button>
+
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setHireRequestOpen(true)}
+            >
+              Request to Hire
+            </Button>
+
           </div>
         </div>
       </section>
@@ -1513,6 +1524,17 @@ const Geoshop = () => {
         ordersLoading={orderHistoryLoading}
         ordersError={orderHistoryError}
         onRefreshOrders={refreshOrderHistory}
+      />
+
+      <HireRequestDialog
+        open={hireRequestOpen}
+        onOpenChange={setHireRequestOpen}
+        products={products}
+        defaultName={
+          user?.user_metadata?.full_name || user?.user_metadata?.name || ""
+        }
+        defaultEmail={user?.email || user?.user_metadata?.email || ""}
+        defaultPhone={user?.user_metadata?.phone || ""}
       />
 
       <CartDrawer

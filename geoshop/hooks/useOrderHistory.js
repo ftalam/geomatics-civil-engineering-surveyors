@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from "@geoshop/lib/supabaseClient";
 
 const normalizeOrders = (data) => (Array.isArray(data) ? data : []);
 

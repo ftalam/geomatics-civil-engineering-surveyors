@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, RefreshCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useAuth } from "@/context/AuthContext";
-import { useOrderHistory } from "@/hooks/useOrderHistory";
+import { useAuth } from "@geoshop/context/AuthContext";
+import { useOrderHistory } from "@geoshop/hooks/useOrderHistory";
 
 const formatDateTime = (value) => {
   if (!value) return "\u2014";

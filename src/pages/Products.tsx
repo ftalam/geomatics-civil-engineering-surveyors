@@ -2,6 +2,13 @@ import { motion } from "framer-motion";
 import Layout from "@/components/Layout.jsx";
 import SectionHeader from "@/components/SectionHeader";
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Search, Filter, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -220,8 +227,8 @@ const Products = () => {
       <section className="py-2">
         <div className="container mx-auto px-4">
           {/* Search & Filter Bar */}
-          <div className="flex flex-col md:flex-row gap-4 mb-8">
-            <div className="relative flex-1">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 mb-8">
+            <div className="relative w-full min-w-0 flex-1">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
               <input
                 type="text"
@@ -231,23 +238,40 @@ const Products = () => {
                 className="w-full h-12 pl-12 pr-4 rounded-xl bg-card border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary"
               />
             </div>
-            <div className="flex items-center gap-2">
-              <Filter className="w-5 h-5 text-muted-foreground" />
-              <div className="flex gap-2 overflow-x-auto pb-2 md:pb-0">
-                {categories.map((category) => (
-                  <button
-                    key={category}
-                    onClick={() => setActiveCategory(category)}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
-                      activeCategory === category
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-muted text-muted-foreground hover:bg-muted/80"
-                    }`}
-                  >
-                    {category}
-                  </button>
-                ))}
-              </div>
+            <div className="flex w-full min-w-0 shrink-0 items-center gap-2 sm:w-auto">
+              <Filter className="w-5 h-5 shrink-0 text-muted-foreground" />
+              <button
+                onClick={() => setActiveCategory("All")}
+                className={`shrink-0 px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors ${
+                  activeCategory === "All"
+                    ? "bg-primary text-primary-foreground"
+                    : "bg-muted text-muted-foreground hover:bg-muted/80"
+                }`}
+              >
+                All
+              </button>
+              <Select
+                value={activeCategory === "All" ? "" : activeCategory}
+                onValueChange={setActiveCategory}
+              >
+                <SelectTrigger
+                  aria-label="Select product category"
+                  className={`h-10 min-w-0 flex-1 rounded-lg border px-4 py-2 text-sm font-medium whitespace-nowrap transition-colors focus:ring-0 sm:w-auto sm:flex-none sm:min-w-36 ${
+                    activeCategory === "All"
+                      ? "border-border bg-muted text-muted-foreground hover:bg-muted/80"
+                      : "border-border bg-card text-foreground"
+                  }`}
+                >
+                  <SelectValue placeholder="Select category" />
+                </SelectTrigger>
+                <SelectContent className="category-select-content">
+                  {categories.slice(1).map((category) => (
+                    <SelectItem key={category} value={category}>
+                      {category}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </div>
           </div>
 

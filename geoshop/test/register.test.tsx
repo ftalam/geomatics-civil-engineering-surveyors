@@ -14,7 +14,7 @@ vi.mock("../lib/supabaseClient", () => ({
   },
 }));
 
-vi.mock("@/components/AuthLayout", () => ({
+vi.mock("@geoshop/components/AuthLayout", () => ({
   default: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 

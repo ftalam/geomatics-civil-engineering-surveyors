@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import marvin from "@/assets/CHCNAV-marketing.jpeg";
-import layout from "@/assets/geoshop-layout.png";
+import marvin from "@geoshop/assets/CHCNAV-marketing.jpeg";
+import layout from "@geoshop/assets/geoshop-layout.png";
 import { useState, useEffect } from "react";
 
 

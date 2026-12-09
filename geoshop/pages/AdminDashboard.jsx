@@ -25,7 +25,7 @@ import {
   TrendingUp
 } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/lib/supabaseClient";
+import { supabase } from "@geoshop/lib/supabaseClient";
 
 // ============================================================================
 // CONSTANTS & CONFIGURATION

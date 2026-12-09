@@ -14,6 +14,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [react()].filter(Boolean),
   resolve: {
     alias: {
+      "@geoshop": path.resolve(__dirname, "./geoshop"),
       "@": path.resolve(__dirname, "./src"),
     },
   },

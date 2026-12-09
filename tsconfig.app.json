@@ -25,8 +25,9 @@
     "ignoreDeprecations": "6.0",
     "baseUrl": ".",
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@geoshop/*": ["./geoshop/*"]
     }
   },
-  "include": ["src"]
+  "include": ["src", "geoshop"]
 }

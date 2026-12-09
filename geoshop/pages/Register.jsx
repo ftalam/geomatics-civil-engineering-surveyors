@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import AuthLayout from "@/components/AuthLayout";
+import AuthLayout from "@geoshop/components/AuthLayout";
 import { supabase } from "../lib/supabaseClient";
-import { withSupabaseRetry } from "@/lib/supabaseRetry";
+import { withSupabaseRetry } from "@geoshop/lib/supabaseRetry";
 
 export default function Register() {
   const [email, setEmail] = useState("");

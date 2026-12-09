@@ -2,3 +2,6 @@ project_id = "qovphbyowvbmcynhqfxa"
 
 [functions.unsubscribe-marketing]
 verify_jwt = false
+
+[functions.hire-request]
+verify_jwt = false

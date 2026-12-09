@@ -18,6 +18,13 @@ const Layout = ({ children, footerCollapsible = false, footerDefaultOpen = false
     window.localStorage.setItem("content-theme", contentTheme);
   }, [contentTheme]);
 
+  useEffect(() => {
+    document.body.dataset.contentTheme = contentTheme;
+    return () => {
+      delete document.body.dataset.contentTheme;
+    };
+  }, [contentTheme]);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />

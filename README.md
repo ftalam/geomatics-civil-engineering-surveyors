@@ -8,7 +8,8 @@
 
 - Single-page React app scaffolded with **Vite** and **TypeScript**.
 - Uses **Tailwind CSS** and a shadcn-style component set under `src/components/ui` for UI primitives.
-- Pages: `Index`, `About`, `Industries`, `Products`, `Support`, `Contact` (see `src/pages`).
+- GCES pages live in `src/pages`; GeoShop pages and their shop-specific code live in `geoshop/`.
+- GeoShop routes remain available under `/geoshop` (see `src/App.jsx`).
 - Supabase integration for backend features (see `src/integrations/supabase`).
 
 ##  Key features
@@ -69,8 +70,9 @@ npm run test
 - `src/`  application source
   - `components/`  shared UI + layout components
   - `integrations/supabase/`  Supabase client & types
-  - `pages/`  route pages
+  - `pages/`  GCES route pages
   - `lib/`  utilities
+- `geoshop/`  GeoShop pages, components, auth, cart, data helpers, tests, and shop-specific assets
 - `public/`  static assets
 - `supabase/`  Supabase project config
 
@@ -94,6 +96,22 @@ unsubscribe tokens. Promotional mailers must send only to rows with
 ```bash
 supabase functions deploy unsubscribe-marketing
 ```
+
+## GeoShop equipment hire requests
+
+The GeoShop hire form sends requests to `faith.talam01@gmail.com` and
+`marvin@geomatics.co.ke` using the Resend API. Before deployment, run
+`supabase/hire-request-rate-limit.sql` in the Supabase SQL editor, configure the
+`RESEND_API_KEY` Supabase secret (or the existing `SMTP_API_KEY` secret) and
+deploy the Edge Function:
+
+```bash
+supabase secrets set RESEND_API_KEY=your-resend-api-key
+supabase functions deploy hire-request
+```
+
+Resend must have the configured sender domain verified. The form is publicly
+available and rate-limited to five requests per source IP per hour.
 
 ## Contributing
 
